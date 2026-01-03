@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
-import { getRestaurants } from '../Storage'
+import { getRestaurants, saveRestaurants } from '../Storage'
 
-const Sidebar = () => {
+const Sidebar = ({ refresh }) => {
     const [formData, setFormData] = useState({
         restaurantName:"",
         address:"",
@@ -21,8 +21,10 @@ const Sidebar = () => {
             restaurantName: formData.restaurantName,
             address:formData.address,
             type: formData.type,
-            parkingLot: formData.parkingLot === "true",
+            parkingLot: formData.parkingLot === "true"
         }
+        saveRestaurants([...data,newRestraunt]);
+        refresh();
     }
   return (
     <div>
