@@ -1,7 +1,7 @@
 import React from 'react'
 import { useNavigate } from 'react-router-dom'
 
-const Card = ({data, refresh}) => {
+const Card = ({data}) => {
     const navigate = useNavigate()
 
   return (
@@ -12,6 +12,8 @@ const Card = ({data, refresh}) => {
             <p>{data.address}</p>
             <p>{data.type}</p>
             <p>Parking: {data.parkingLot ? "yes" : "no"}</p>
+            <button>Delete</button>
+            <button>Update</button>
         </div>
     </div>
   )
