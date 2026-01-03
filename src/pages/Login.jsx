@@ -11,10 +11,12 @@ const Login = () => {
     const handleSubmit = (e)=>{
         e.preventDefault()
         if(email === "admin@gmail.com" && password === "admin1234"){
+            login({email})
             alert("Admin login successful")
             navigate('/admin')
         }
         else if(email === "customer@gmail.com" && password === "customer1234"){
+            login({email})
             alert("Customer login successful")
             navigate('/customer')
         }
